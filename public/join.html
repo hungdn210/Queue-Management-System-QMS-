@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lấy số thứ tự · {{SHOP_NAME}}</title>
+  <meta name="description" content="Lấy số thứ tự online. Nhận tin nhắn khi sắp đến lượt.">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <img class="app-icon" src="/img/icon.svg" alt="" width="72" height="72">
+      <p class="shop-name">{{SHOP_NAME}}</p>
+      <h1 class="title">Lấy số thứ tự.</h1>
+      <p class="lead">Không cần đứng xếp hàng. Chúng tôi sẽ nhắn tin cho bạn khi sắp đến lượt.</p>
+    </header>
+
+    <!-- Hiện khi máy này đã có số đang chờ -->
+    <a class="notice" id="existing" href="/" hidden>
+      <span>Bạn đang giữ <b>số <span class="num" id="existing-number"></span></b>.</span>
+      <span class="more">Xem lượt</span>
+    </a>
+
+    <dl class="glance" aria-live="polite">
+      <div>
+        <dt>Đang phục vụ</dt>
+        <dd class="num" id="serving">—</dd>
+      </div>
+      <div>
+        <dt>Đang chờ</dt>
+        <dd><span class="num" id="waiting">—</span> <small>người</small></dd>
+      </div>
+    </dl>
+
+    <form class="form" id="join-form" novalidate>
+      <div class="field">
+        <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words"
+               maxlength="60" placeholder=" " enterkeyhint="next" required>
+        <label for="name">Họ và tên</label>
+      </div>
+      <div class="field">
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+               maxlength="20" placeholder=" " enterkeyhint="go" required>
+        <label for="phone">Số điện thoại</label>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button class="btn btn-block" id="submit" type="submit">Lấy số</button>
+      <p class="fine">Số điện thoại chỉ dùng để nhắn tin báo lượt của bạn.</p>
+    </form>
+  </main>
+
+  <script type="module" src="/js/join.js"></script>
+</body>
+</html>

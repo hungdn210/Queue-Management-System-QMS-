@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lượt của bạn · {{SHOP_NAME}}</title>
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<!--
+  data-state: loading | waiting | soon | next | called | done | skipped | cancelled | notfound
+  Phần tử có data-show="..." chỉ hiện khi trạng thái hiện tại nằm trong danh sách đó.
+-->
+<body data-state="loading">
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <img src="/img/icon.svg" alt="" width="28" height="28">
+        <span>{{SHOP_NAME}}</span>
+      </a>
+    </header>
+
+    <section class="status" aria-live="polite">
+      <div class="bell" data-show="called" hidden aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.83 0 1.5.67 1.5 1.5v.62A6.5 6.5 0 0 1 18.5 11v3.6l1.62 2.43c.44.67-.04 1.57-.84 1.57H3.72c-.8 0-1.28-.9-.84-1.57L4.5 14.6V11a6.5 6.5 0 0 1 6-6.38V4c0-.83.67-1.5 1.5-1.5ZM9.5 20h5a2.5 2.5 0 0 1-5 0Z"/></svg>
+      </div>
+
+      <h1 class="title">
+        <span data-show="loading">Đang tải…</span>
+        <span data-show="waiting" hidden>Bạn đã có số.</span>
+        <span data-show="soon" hidden>Sắp đến lượt bạn.</span>
+        <span data-show="next" hidden>Bạn là người tiếp theo.</span>
+        <span data-show="called" hidden>Đến lượt bạn.</span>
+        <span data-show="done" hidden>Cảm ơn bạn.</span>
+        <span data-show="skipped" hidden>Đã qua lượt của bạn.</span>
+        <span data-show="cancelled" hidden>Bạn đã huỷ lượt.</span>
+        <span data-show="notfound" hidden>Không tìm thấy số này.</span>
+      </h1>
+
+      <p class="lead">
+        <span data-show="loading">&nbsp;</span>
+        <span data-show="waiting" hidden>Cứ thoải mái đi đâu đó. Chúng tôi sẽ nhắn tin đến <b id="t-phone"></b> khi còn <span id="t-notify">2</span> người trước bạn.</span>
+        <span data-show="soon" hidden>Vui lòng quay lại gần quầy để không bị lỡ lượt.</span>
+        <span data-show="next" hidden>Hãy chuẩn bị, nhân viên sẽ gọi số của bạn ngay sau lượt này.</span>
+        <span data-show="called" hidden>Mời bạn đến quầy ngay bây giờ.</span>
+        <span data-show="done" hidden>Lượt của bạn đã hoàn tất. Hẹn gặp lại bạn.</span>
+        <span data-show="skipped" hidden>Nhân viên đã gọi nhưng chưa thấy bạn. Hãy báo nhân viên tại quầy để được gọi lại.</span>
+        <span data-show="cancelled" hidden>Bạn có thể lấy số mới bất cứ lúc nào.</span>
+        <span data-show="notfound" hidden>Số này không tồn tại hoặc đã hết hạn. Hãy lấy số mới.</span>
+      </p>
+    </section>
+
+    <article class="pass" data-show="loading waiting soon next called done skipped cancelled">
+      <div class="pass-top">
+        <span class="pass-shop">{{SHOP_NAME}}</span>
+        <span class="chip">
+          <span data-show="loading">Đang tải</span>
+          <span data-show="waiting" hidden>Đang chờ</span>
+          <span data-show="soon" hidden>Sắp đến lượt</span>
+          <span data-show="next" hidden>Tiếp theo</span>
+          <span data-show="called" hidden>Đến lượt</span>
+          <span data-show="done" hidden>Đã phục vụ</span>
+          <span data-show="skipped" hidden>Đã qua lượt</span>
+          <span data-show="cancelled" hidden>Đã huỷ</span>
+        </span>
+      </div>
+
+      <p class="pass-label">Số thứ tự</p>
+      <p class="pass-number num" id="t-number">—</p>
+      <p class="pass-name" id="t-name"></p>
+
+      <div class="pass-cut" aria-hidden="true"></div>
+
+      <dl class="pass-stats" data-show="loading waiting soon next">
+        <div>
+          <dt>Trước bạn</dt>
+          <dd><span class="num" id="t-ahead">—</span> <small>người</small></dd>
+        </div>
+        <div>
+          <dt>Đang phục vụ</dt>
+          <dd class="num" id="t-serving">—</dd>
+        </div>
+        <div>
+          <dt>Ước tính</dt>
+          <dd id="t-eta">—</dd>
+        </div>
+      </dl>
+
+      <dl class="pass-stats" data-show="called done skipped cancelled" hidden>
+        <div>
+          <dt>Ngày</dt>
+          <dd class="num" id="t-date">—</dd>
+        </div>
+        <div>
+          <dt>Lấy số lúc</dt>
+          <dd class="num" id="t-created">—</dd>
+        </div>
+        <div>
+          <dt>Gọi lúc</dt>
+          <dd class="num" id="t-called">—</dd>
+        </div>
+      </dl>
+    </article>
+
+    <p class="live" data-show="loading waiting soon next called">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="live-on">Tự động cập nhật</span>
+      <span class="live-off">Mất kết nối, đang thử lại…</span>
+    </p>
+
+    <footer class="actions">
+      <button class="btn-link danger" id="cancel" type="button" data-show="waiting soon next" hidden>Huỷ lượt</button>
+      <a class="btn btn-block" href="/" data-show="done skipped cancelled notfound" hidden>Lấy số mới</a>
+    </footer>
+  </main>
+
+  <dialog class="sheet" id="cancel-dialog">
+    <form method="dialog">
+      <h2>Huỷ lượt của bạn?</h2>
+      <p>Số <b class="num" id="cancel-number"></b> sẽ được nhường cho người sau. Bạn không thể hoàn tác.</p>
+      <div class="sheet-actions">
+        <button class="btn btn-block btn-danger" value="confirm">Huỷ lượt</button>
+        <button class="btn btn-block btn-secondary" value="keep" autofocus>Giữ lượt</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/js/ticket.js"></script>
+</body>
+</html>

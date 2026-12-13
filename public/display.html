@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Màn hình gọi số · {{SHOP_NAME}}</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="tv">
+  <main class="tv-grid">
+    <header class="tv-top">
+      <div class="brand">
+        <img src="/img/icon.svg" alt="">
+        <span>{{SHOP_NAME}}</span>
+      </div>
+      <time class="tv-clock num" id="d-clock"></time>
+    </header>
+
+    <section class="tv-now" aria-live="assertive">
+      <p class="tv-label">Đang phục vụ</p>
+      <p class="tv-number num" id="d-number">—</p>
+      <p class="tv-sub" id="d-sub-called" hidden>Mời khách có số này đến quầy.</p>
+      <p class="tv-sub" id="d-sub-idle">Chưa có số nào được gọi.</p>
+    </section>
+
+    <section class="tv-next">
+      <h2>Tiếp theo</h2>
+      <ol class="tv-list num" id="d-next"></ol>
+      <p class="tv-empty" id="d-next-empty">Không có ai đang chờ.</p>
+    </section>
+
+    <footer class="tv-foot">
+      <div class="tv-qr"><img src="/qr.svg" alt="Mã QR lấy số"></div>
+      <div>
+        <p class="tv-foot-title">Quét để lấy số.</p>
+        <p class="tv-foot-sub">Không cần xếp hàng. Chúng tôi nhắn tin khi sắp đến lượt bạn.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Trình duyệt chỉ cho phát âm thanh sau một lần bấm -->
+  <button class="tv-sound" id="sound-btn" type="button">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3.5v6h3L11 19z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+    Nhấn để bật âm thanh gọi số
+  </button>
+
+  <script type="module" src="/js/display.js"></script>
+</body>
+</html>

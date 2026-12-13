@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Đăng nhập · {{SHOP_NAME}}</title>
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page page-center">
+    <header class="intro">
+      <img class="app-icon" src="/img/icon.svg" alt="" width="72" height="72">
+      <p class="shop-name">{{SHOP_NAME}}</p>
+      <h1 class="title">Đăng nhập.</h1>
+      <p class="lead">Trang quản lý hàng chờ, dành cho nhân viên.</p>
+    </header>
+
+    <form class="form" id="login-form" novalidate>
+      <div class="field field-action">
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               placeholder=" " enterkeyhint="go" required autofocus>
+        <label for="password">Mật khẩu</label>
+        <button class="field-go" id="login-submit" type="submit" aria-label="Đăng nhập">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="13.5"/><path d="M9.5 15h11M16 10.5l4.5 4.5-4.5 4.5"/></svg>
+        </button>
+      </div>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+    </form>
+
+    <p><a class="back" href="/">Về trang lấy số</a></p>
+  </main>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

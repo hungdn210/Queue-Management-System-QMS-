@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: queue-management-system
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: SHOP_NAME
+        value: Quầy dịch vụ
+      - key: NOTIFY_AHEAD
+        value: '2'
+      - key: AVG_MINUTES
+        value: '5'
+      - key: SMS_PROVIDER
+        value: console
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
